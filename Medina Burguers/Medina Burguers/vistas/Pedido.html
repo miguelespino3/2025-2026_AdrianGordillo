@@ -1,0 +1,459 @@
+<style>
+  body.user-logged #contenedor-botones-sesion {
+    display: none !important;
+  }
+  body.user-logged #aviso-logueado {
+    display: block !important;
+  }
+
+  #vista-pedido {
+    background: #111;
+    min-height: 80vh;
+    padding: 0 0 60px;
+  }
+
+  .pedido-hero {
+    background: linear-gradient(135deg, #e63000 0%, #1a1a1a 100%);
+    padding: 50px 20px 40px;
+    text-align: center;
+  }
+
+  .pedido-hero h2 {
+    color: white;
+    font-size: 2.4rem;
+    font-weight: 900;
+    margin: 0 0 8px;
+  }
+  .pedido-hero p {
+    color: rgba(255, 255, 255, 0.6);
+    margin: 0;
+    font-size: 1rem;
+  }
+
+  .pedido-layout {
+    max-width: 1100px;
+    margin: 20px auto 0;
+    padding: 0 20px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 20px;
+    align-items: start;
+  }
+
+  @media (max-width: 800px) {
+    .pedido-layout {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .pedido-form-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+  }
+
+  .pfc-section {
+    padding: 22px 25px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+  .pfc-section:last-child {
+    border-bottom: none;
+  }
+
+  .pfc-section h4 {
+    color: #ffcc00;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tipo-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .tipo-opcion {
+    border: 2px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #222;
+  }
+  .tipo-opcion:hover {
+    border-color: #e63000;
+  }
+  .tipo-opcion.seleccionado {
+    border-color: #e63000;
+    background: #2a1010;
+  }
+  .tipo-opcion .to-icon {
+    font-size: 1.5rem;
+    display: block;
+    margin-bottom: 5px;
+  }
+  .tipo-opcion .to-label {
+    color: #ccc;
+    font-size: 0.78rem;
+    font-weight: 600;
+  }
+
+  .pfc-input {
+    width: 100%;
+    background: #222;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: white;
+    font-size: 0.9rem;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  .pfc-input:focus {
+    outline: none;
+    border-color: #e63000;
+  }
+  .pfc-input::placeholder {
+    color: #555;
+  }
+
+  .fecha-hora-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+  }
+  .pfc-label {
+    display: block;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+
+  /* SIDEBAR */
+  .pedido-sidebar {
+    position: sticky;
+    top: 80px;
+  }
+
+  .ps-card {
+    background: #1a1a1a;
+    border-radius: 16px;
+    border: 1px solid #2a2a2a;
+    overflow: hidden;
+    margin-bottom: 14px;
+  }
+
+  .ps-header {
+    background: #ffcc00;
+    padding: 14px 18px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ps-header span {
+    font-weight: 900;
+    color: #1a1a1a;
+    font-size: 1rem;
+  }
+
+  .ps-body {
+    padding: 18px;
+  }
+
+  /* PRODUCTOS EN RESUMEN */
+  .ps-producto {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2a2a2a;
+    font-size: 0.88rem;
+  }
+  .ps-producto:last-child {
+    border-bottom: none;
+  }
+  .ps-producto .pp-nombre {
+    color: #ccc;
+    flex: 1;
+  }
+  .ps-producto .pp-precio {
+    color: #ffcc00;
+    font-weight: 700;
+    margin-left: 10px;
+  }
+  .ps-producto .pp-quitar {
+    background: none;
+    border: none;
+    color: #e63000;
+    cursor: pointer;
+    font-size: 1rem;
+    margin-left: 8px;
+    transition: transform 0.2s;
+  }
+  .ps-producto .pp-quitar:hover {
+    transform: scale(1.2);
+  }
+
+  .ps-vacio {
+    color: #555;
+    text-align: center;
+    padding: 20px;
+    font-size: 0.88rem;
+  }
+  .ps-vacio a {
+    color: #ffcc00;
+    text-decoration: none;
+  }
+
+  .ps-total {
+    display: flex;
+    justify-content: space-between;
+    padding: 14px 0 0;
+    margin-top: 10px;
+    border-top: 2px solid #e63000;
+    font-weight: 900;
+    font-size: 1.1rem;
+  }
+  .ps-total .pt-label {
+    color: white;
+  }
+  .ps-total .pt-valor {
+    color: #ffcc00;
+  }
+
+  .ps-divider {
+    border: none;
+    border-top: 1px solid #2a2a2a;
+    margin: 14px 0;
+  }
+
+  .btn-confirmar-pedido-nuevo {
+    width: 100%;
+    padding: 15px;
+    border: none;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition:
+      opacity 0.2s,
+      transform 0.1s;
+    margin-top: 14px;
+  }
+  .btn-confirmar-pedido-nuevo:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+  .btn-confirmar-pedido-nuevo:disabled {
+    background: #333;
+    color: #666;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .aviso-sesion {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 12px;
+    padding: 14px;
+  }
+
+  .btn-ir-login {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    background: #222;
+    border: 2px solid #e63000;
+    color: #e63000;
+    font-weight: 700;
+    border-radius: 10px;
+    text-align: center;
+    cursor: pointer;
+    margin-bottom: 10px;
+    font-size: 0.9rem;
+    transition: all 0.2s;
+    box-sizing: border-box;
+  }
+  .btn-ir-login:hover {
+    background: #e63000;
+    color: white;
+  }
+
+  #aviso-logueado {
+    display: none;
+    background: #0d2010;
+    border: 1px solid #2a4a2a;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    color: #4caf50;
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+</style>
+
+<div id="vista-pedido">
+  <div class="pedido-hero">
+    <h2>🍔 Hacer un Pedido</h2>
+    <p>Elige cómo lo quieres y lo tendrás listo en 30 minutos</p>
+  </div>
+
+  <div class="pedido-layout">
+    <!-- FORMULARIO -->
+    <div class="pedido-form-card">
+      <div class="pfc-section">
+        <h4>🏠 ¿Cómo lo quieres?</h4>
+        <div class="tipo-grid">
+          <div
+            class="tipo-opcion seleccionado"
+            onclick="seleccionarTipo('domicilio', this)">
+            <span class="to-icon">🚴</span>
+            <span class="to-label">A domicilio</span>
+          </div>
+          <div class="tipo-opcion" onclick="seleccionarTipo('recogida', this)">
+            <span class="to-icon">🏃</span>
+            <span class="to-label">Recogida</span>
+          </div>
+          <div class="tipo-opcion" onclick="seleccionarTipo('mesa', this)">
+            <span class="to-icon">🍽️</span>
+            <span class="to-label">En mesa</span>
+          </div>
+        </div>
+        <input type="hidden" id="tipo-pedido" value="domicilio" />
+      </div>
+
+      <div class="pfc-section" id="seccion-direccion">
+        <h4>📍 Dirección de entrega</h4>
+        <input
+          type="text"
+          id="direccion-pedido"
+          class="pfc-input"
+          placeholder="Calle, número, piso..." />
+      </div>
+
+      <div class="pfc-section">
+        <h4>📅 Cuándo lo quieres</h4>
+        <div class="fecha-hora-grid">
+          <div>
+            <span class="pfc-label">Fecha</span>
+            <input type="date" id="fecha-pedido" class="pfc-input" required />
+          </div>
+          <div>
+            <span class="pfc-label">Hora</span>
+            <select id="hora-pedido" class="pfc-input" required>
+              <option value="" disabled selected>Elige día primero</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="pfc-section">
+        <h4>📝 Notas especiales</h4>
+        <textarea
+          id="notas-pedido"
+          class="pfc-input"
+          rows="3"
+          placeholder="Sin cebolla, extra salsa, alérgenos..."></textarea>
+      </div>
+    </div>
+
+    <!-- SIDEBAR RESUMEN -->
+    <div class="pedido-sidebar">
+      <!-- PRODUCTOS DEL CARRITO -->
+      <div class="ps-card">
+        <div class="ps-header">
+          <span>🛒 Productos seleccionados</span>
+        </div>
+        <div class="ps-body">
+          <div id="resumen-productos-pedido">
+            <p class="ps-vacio">
+              No tienes productos.<br />
+              Ve a la
+              <a href="#" class="nav-link" data-vista="carta">Carta</a> y añade
+              lo que quieras.
+            </p>
+          </div>
+          <div class="ps-total">
+            <span class="pt-label">Total</span>
+            <span class="pt-valor" id="resumen-total-pedido">0.00€</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- FECHA/HORA RESUMEN -->
+      <div class="ps-card">
+        <div class="ps-header"><span>🧾 Resumen</span></div>
+        <div class="ps-body">
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+              font-size: 0.88rem;
+            ">
+            <span style="color: #666">Fecha</span>
+            <span style="color: white" id="resumen-fecha">—</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              margin-bottom: 8px;
+              font-size: 0.88rem;
+            ">
+            <span style="color: #666">Hora</span>
+            <span style="color: white" id="resumen-hora">—</span>
+          </div>
+          <div
+            style="
+              display: flex;
+              justify-content: space-between;
+              font-size: 0.88rem;
+            ">
+            <span style="color: #666">Tipo</span>
+            <span style="color: white" id="resumen-tipo">Domicilio</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SESIÓN -->
+      <div id="contenedor-botones-sesion" class="aviso-sesion">
+        <button type="button" class="btn-ir-login nav-link" data-vista="login">
+          🔐 Inicia sesión para confirmar
+        </button>
+        <p
+          style="
+            color: #555;
+            font-size: 0.75rem;
+            text-align: center;
+            margin: 0;
+          ">
+          Necesitas una cuenta para realizar pedidos
+        </p>
+      </div>
+
+      <div id="aviso-logueado">✅ Sesión activa — puedes confirmar</div>
+
+      <button
+        id="btn-confirmar-pedido"
+        type="button"
+        class="btn-confirmar-pedido-nuevo">
+        Confirmar Pedido →
+      </button>
+    </div>
+  </div>
+</div>

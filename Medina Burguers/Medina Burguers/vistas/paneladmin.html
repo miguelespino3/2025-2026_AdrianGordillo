@@ -1,0 +1,568 @@
+<style>
+  #panel-admin {
+    background: #111;
+    min-height: 100vh;
+    padding: 0 0 60px;
+  }
+
+  .pa-topbar {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border-bottom: 3px solid #e63000;
+    padding: 25px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+  }
+
+  .pa-topbar-left {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+  }
+
+  .pa-avatar {
+    width: 52px;
+    height: 52px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    border-radius: 14px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.5rem;
+  }
+
+  .pa-topbar h1 {
+    color: white;
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 900;
+  }
+  .pa-topbar p {
+    color: #888;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+  .pa-topbar p span {
+    color: #ffcc00;
+    font-weight: 700;
+  }
+
+  .pa-stats {
+    display: flex;
+    gap: 10px;
+  }
+
+  .pa-stat {
+    background: #222;
+    border-radius: 10px;
+    padding: 10px 16px;
+    text-align: center;
+    border: 1px solid #2a2a2a;
+  }
+
+  .pa-stat strong {
+    display: block;
+    color: #e63000;
+    font-size: 1.2rem;
+    font-weight: 900;
+  }
+  .pa-stat span {
+    color: #666;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+  }
+
+  .pa-body {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 30px 20px;
+  }
+
+  .pa-nav {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin-bottom: 30px;
+  }
+
+  .pa-nav-btn {
+    background: #1a1a1a;
+    border: 2px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 18px 15px;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+    color: #666;
+  }
+
+  .pa-nav-btn:hover {
+    border-color: #e63000;
+    color: white;
+    transform: translateY(-2px);
+  }
+
+  .pa-nav-btn.pa-activo {
+    border-color: #e63000;
+    background: #2a1010;
+    color: white;
+    box-shadow: 0 4px 15px rgba(230, 48, 0, 0.2);
+  }
+
+  .pa-nav-btn .pnb-icon {
+    font-size: 1.8rem;
+    display: block;
+    margin-bottom: 8px;
+  }
+  .pa-nav-btn .pnb-label {
+    font-size: 0.85rem;
+    font-weight: 700;
+    display: block;
+  }
+  .pa-nav-btn .pnb-desc {
+    font-size: 0.72rem;
+    color: #555;
+    display: block;
+    margin-top: 3px;
+  }
+  .pa-nav-btn.pa-activo .pnb-desc {
+    color: #888;
+  }
+
+  .pa-panel {
+    display: none;
+  }
+  .pa-panel.pa-visible {
+    display: block;
+  }
+
+  .pa-panel-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 20px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .pa-panel-header h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.2rem;
+  }
+  .pa-panel-header p {
+    color: #666;
+    margin: 0;
+    font-size: 0.82rem;
+  }
+
+  .pa-panel-icon {
+    width: 44px;
+    height: 44px;
+    background: #e63000;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  /* TABLA MENSAJES */
+  .pa-tabla {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  .pa-tabla th {
+    background: #222;
+    color: #ffcc00;
+    padding: 12px 15px;
+    text-align: left;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-bottom: 2px solid #e63000;
+  }
+
+  .pa-tabla td {
+    padding: 14px 15px;
+    border-bottom: 1px solid #222;
+    color: #ccc;
+    font-size: 0.88rem;
+    vertical-align: top;
+  }
+
+  .pa-tabla tr:hover td {
+    background: #1e1e1e;
+  }
+
+  .pa-badge {
+    display: inline-block;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.7rem;
+    font-weight: 700;
+  }
+
+  .pa-badge.admin {
+    background: #2a1010;
+    color: #e63000;
+  }
+  .pa-badge.empleado {
+    background: #1a2010;
+    color: #4caf50;
+  }
+
+  .btn-elim {
+    background: none;
+    border: 1px solid #e63000;
+    color: #e63000;
+    padding: 5px 12px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition: all 0.2s;
+  }
+  .btn-elim:hover {
+    background: #e63000;
+    color: white;
+  }
+
+  /* FORM PRODUCTOS Y EMPLEADOS */
+  .pa-form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .pa-form-field {
+    margin-bottom: 0;
+  }
+  .pa-form-field.full {
+    grid-column: 1 / -1;
+  }
+
+  .pa-form-field label {
+    display: block;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .pa-form-field input,
+  .pa-form-field select {
+    width: 100%;
+    background: #222;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: white;
+    font-size: 0.9rem;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+
+  .pa-form-field input:focus,
+  .pa-form-field select:focus {
+    outline: none;
+    border-color: #e63000;
+    background: #252525;
+  }
+
+  .pa-form-field input::placeholder {
+    color: #555;
+  }
+
+  .pa-form-field select option {
+    background: #222;
+  }
+
+  .pa-submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s;
+  }
+  .pa-submit:hover {
+    opacity: 0.9;
+  }
+
+  @media (max-width: 700px) {
+    .pa-nav {
+      grid-template-columns: 1fr;
+    }
+    .pa-form-grid {
+      grid-template-columns: 1fr;
+    }
+    .pa-stats {
+      display: none;
+    }
+  }
+</style>
+
+<div id="panel-admin" style="display: none">
+  <!-- TOP BAR -->
+  <div class="pa-topbar">
+    <div class="pa-topbar-left">
+      <div class="pa-avatar">🛡️</div>
+      <div>
+        <h1>Panel de Control</h1>
+        <p>Bienvenido, <span id="nombre-admin-chat">Admin</span></p>
+      </div>
+    </div>
+    <div class="pa-stats">
+      <div class="pa-stat">
+        <strong id="stat-mensajes">—</strong><span>Mensajes</span>
+      </div>
+      <div class="pa-stat">
+        <strong id="stat-productos">—</strong><span>Productos</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa-body">
+    <!-- NAV -->
+    <div class="pa-nav">
+      <button
+        class="pa-nav-btn pa-activo"
+        onclick="cambiarPanelAdmin('buzon', this)">
+        <span class="pnb-icon">📥</span>
+        <span class="pnb-label">Buzón</span>
+        <span class="pnb-desc">Mensajes de clientes</span>
+      </button>
+      <button class="pa-nav-btn" onclick="cambiarPanelAdmin('carta', this)">
+        <span class="pnb-icon">🍔</span>
+        <span class="pnb-label">Gestión Carta</span>
+        <span class="pnb-desc">Añadir productos</span>
+      </button>
+      <button class="pa-nav-btn" onclick="cambiarPanelAdmin('personal', this)">
+        <span class="pnb-icon">👨‍🍳</span>
+        <span class="pnb-label">Personal</span>
+        <span class="pnb-desc">Dar de alta empleados</span>
+      </button>
+    </div>
+
+    <!-- PANEL BUZÓN -->
+    <div id="pa-buzon" class="pa-panel pa-visible">
+      <div class="pa-panel-header">
+        <div class="pa-panel-icon">📥</div>
+        <div>
+          <h3>Mensajes de Clientes</h3>
+          <p>Consultas y mensajes recibidos por administración</p>
+        </div>
+      </div>
+      <div id="lista-mensajes-admin">
+        <p style="color: #555; text-align: center; padding: 40px">
+          Cargando mensajes...
+        </p>
+      </div>
+    </div>
+
+    <!-- PANEL CARTA -->
+    <div id="pa-carta" class="pa-panel">
+      <div class="pa-panel-header">
+        <div class="pa-panel-icon">🍔</div>
+        <div>
+          <h3>Añadir Producto a la Carta</h3>
+          <p>El producto aparecerá inmediatamente en la web</p>
+        </div>
+      </div>
+      <form id="form-admin-productos">
+        <div class="pa-form-grid">
+          <div class="pa-form-field">
+            <label>Nombre del producto</label>
+            <input
+              type="text"
+              name="nombre"
+              placeholder="Ej: Burger Especial"
+              required />
+          </div>
+          <div class="pa-form-field">
+            <label>Precio (€)</label>
+            <input
+              type="number"
+              name="precio"
+              placeholder="9.90"
+              step="0.01"
+              required />
+          </div>
+          <div class="pa-form-field full">
+            <label>Descripción</label>
+            <input
+              type="text"
+              name="descripcion"
+              placeholder="Ingredientes y descripción corta"
+              required />
+          </div>
+          <div class="pa-form-field">
+            <label>Categoría</label>
+            <select name="categoria">
+              <option value="hamburguesas">🍔 Hamburguesas</option>
+              <option value="combos">🍟 Combos</option>
+              <option value="bebidas">🥤 Bebidas</option>
+              <option value="postres">🍰 Postres</option>
+            </select>
+          </div>
+          <div class="pa-form-field">
+            <label>Stock inicial</label>
+            <input type="number" name="stock" value="100" min="0" />
+          </div>
+          <div class="pa-form-field full">
+            <label>Ruta imagen</label>
+            <input type="text" name="imagen" placeholder="img/mi-burger.jpg" />
+          </div>
+        </div>
+        <button type="submit" class="pa-submit">+ Añadir a la Carta</button>
+      </form>
+    </div>
+
+    <!-- PANEL PERSONAL -->
+    <div id="pa-personal" class="pa-panel">
+      <div class="pa-panel-header">
+        <div class="pa-panel-icon">👨‍🍳</div>
+        <div>
+          <h3>Dar de Alta un Empleado</h3>
+          <p>Cocinero, encargado, jefe de cocina...</p>
+        </div>
+      </div>
+      <form id="form-admin-empleado">
+        <div class="pa-form-grid">
+          <div class="pa-form-field">
+            <label>Nombre completo</label>
+            <input
+              type="text"
+              name="nombre"
+              placeholder="Juan García López"
+              required />
+          </div>
+          <div class="pa-form-field">
+            <label>Usuario (login)</label>
+            <input
+              type="text"
+              name="usuario"
+              placeholder="juangarcia"
+              required />
+          </div>
+          <div class="pa-form-field">
+            <label>Contraseña</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              required />
+          </div>
+          <div class="pa-form-field">
+            <label>Teléfono</label>
+            <input type="tel" name="telefono" placeholder="600 000 000" />
+          </div>
+          <div class="pa-form-field">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="juan@medinaburgers.com" />
+          </div>
+          <div class="pa-form-field">
+            <label>Puesto</label>
+            <input
+              type="text"
+              name="puesto"
+              placeholder="Jefe de cocina"
+              required />
+          </div>
+          <div class="pa-form-field full">
+            <label>Salario mensual (€)</label>
+            <input
+              type="number"
+              name="salario"
+              placeholder="1800.00"
+              step="0.01" />
+          </div>
+        </div>
+        <button type="button" class="pa-submit" onclick="submitEmpleado()">
+          Dar de Alta →
+        </button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<script>
+  function cambiarPanelAdmin(panel, btn) {
+    document
+      .querySelectorAll(".pa-panel")
+      .forEach((p) => p.classList.remove("pa-visible"));
+    document
+      .querySelectorAll(".pa-nav-btn")
+      .forEach((b) => b.classList.remove("pa-activo"));
+    const el = document.getElementById("pa-" + panel);
+    if (el) el.classList.add("pa-visible");
+    if (btn) btn.classList.add("pa-activo");
+    if (panel === "buzon") cargarMensajesAdmin();
+  }
+  window.cambiarPanelAdmin = cambiarPanelAdmin;
+
+  // Cargar stats
+  (async function () {
+    try {
+      const res = await fetch("api/get_mensajes_admin.php");
+      const msgs = await res.json();
+      const sm = document.getElementById("stat-mensajes");
+      if (sm) sm.textContent = Array.isArray(msgs) ? msgs.length : 0;
+    } catch (e) {}
+
+    try {
+      const res2 = await fetch("api/get_productos.php");
+      const prods = await res2.json();
+      const sp = document.getElementById("stat-productos");
+      if (sp) sp.textContent = Array.isArray(prods) ? prods.length : 0;
+    } catch (e) {}
+  })();
+  function submitEmpleado() {
+    const f = document.getElementById("form-admin-empleado");
+    if (!f) {
+      alert("Formulario no encontrado");
+      return;
+    }
+    const datos = new FormData(f);
+    const nombre = datos.get("nombre");
+    const usuario = datos.get("usuario");
+    const password = datos.get("password");
+    const puesto = datos.get("puesto");
+    alert(
+      "Datos: " + nombre + " | " + usuario + " | " + password + " | " + puesto,
+    );
+  }
+  // Cargar stats
+  (async function () {
+    try {
+      const res = await fetch("api/get_mensajes_admin.php");
+      const msgs = await res.json();
+      const sm = document.getElementById("stat-mensajes");
+      if (sm) sm.textContent = Array.isArray(msgs) ? msgs.length : 0;
+    } catch (e) {}
+    try {
+      const res2 = await fetch("api/get_productos.php");
+      const prods = await res2.json();
+      const sp = document.getElementById("stat-productos");
+      if (sp) sp.textContent = Array.isArray(prods) ? prods.length : 0;
+    } catch (e) {}
+  })();
+  window.submitEmpleado = submitEmpleado;
+</script>

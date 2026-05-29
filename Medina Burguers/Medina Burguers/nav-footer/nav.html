@@ -1,0 +1,51 @@
+<header class="header">
+  <div class="container header-content">
+    <h1 class="logo">
+      <a href="#" class="nav-link" data-vista="inicio" style="text-decoration:none;">
+        <span class="logo-text">🍔 <span>Medina</span> Burgers</span>
+      </a>
+    </h1>
+    <button class="menu-toggle">☰</button>
+    <nav class="menu">
+      <a href="#" class="nav-link nav-general" data-vista="inicio">Inicio</a>
+      <a href="#" class="nav-link nav-general" data-vista="carta">Carta</a>
+      <a href="#" class="nav-link nav-general" data-vista="pedido">Pedir</a>
+      <a href="#" class="nav-link nav-general" data-vista="nosotros">Nosotros</a>
+      <a href="#" class="nav-link nav-general" data-vista="contacto">Contacto</a>
+
+      <div class="user-menu">
+
+        <!-- SIN SESIÓN -->
+        <div id="auth-guest">
+          <a href="#" class="nav-link btn-login" data-vista="login">Iniciar sesión</a>
+          <a href="#" class="nav-link btn-register" data-vista="registro">Registrarse</a>
+        </div>
+
+        <!-- CON SESIÓN -->
+        <div id="auth-user" style="display:none; align-items:center; gap:12px;">
+          <span id="user-name" style="color:#ffcc00; font-weight:bold;"></span>
+
+          <!-- Solo admin -->
+          <a href="#" class="nav-link" data-vista="panel-admin" id="link-admin"
+             style="display:none; background:#ffcc00; color:#1a1a1a; padding:5px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">
+            🛡️ Panel Control
+          </a>
+
+          <!-- Solo empleado -->
+          <a href="#" class="nav-link" data-vista="panel-empleado" id="link-empleado"
+             style="display:none; background:#e63000; color:white; padding:5px 12px; border-radius:6px; font-weight:bold; text-decoration:none;">
+            🍳 Mi Panel
+          </a>
+          <a href="#" class="nav-link" data-vista="panel-empleado" id="link-buzon"
+             onclick="setTimeout(() => mostrarSeccionEmp('buzon'), 150)"
+             style="display:none; color:#ffcc00; border-bottom:2px solid #ffcc00; font-weight:bold; text-decoration:none;">
+            📥 Buzón
+          </a>
+
+          <a href="api/logout.php" class="nav-link btn-logout">Cerrar sesión</a>
+        </div>
+
+      </div>
+    </nav>
+  </div>
+</header>

@@ -1,0 +1,410 @@
+<style>
+  #vista-nosotros {
+    background: #111;
+  }
+
+  /* TICKER */
+  .nos-ticker {
+    background: #e63000;
+    overflow: hidden;
+    padding: 10px 0;
+    white-space: nowrap;
+  }
+
+  .nos-ticker-inner {
+    display: inline-block;
+    animation: ticker 20s linear infinite;
+    color: white;
+    font-weight: 700;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+  }
+
+  @keyframes ticker {
+    0%   { transform: translateX(100vw); }
+    100% { transform: translateX(-100%); }
+  }
+
+  /* HERO */
+  .nos-hero {
+    position: relative;
+    background: #1a1a1a;
+    padding: 80px 40px;
+    overflow: hidden;
+    border-bottom: 3px solid #e63000;
+  }
+
+  .nos-hero-bg {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(circle at 80% 50%, rgba(230,48,0,0.15) 0%, transparent 60%),
+      radial-gradient(circle at 20% 50%, rgba(255,204,0,0.08) 0%, transparent 60%);
+  }
+
+  .nos-hero-content {
+    position: relative;
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 60px; align-items: center;
+  }
+
+  .nos-hero-text h1 {
+    color: white; font-size: 3rem; font-weight: 900;
+    line-height: 1.1; margin: 0 0 20px;
+  }
+
+  .nos-hero-text h1 span { color: #e63000; }
+
+  .nos-hero-text p {
+    color: #888; font-size: 1.05rem; line-height: 1.7; margin: 0 0 30px;
+  }
+
+  .nos-hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+
+  .nos-btn-primary {
+    padding: 13px 24px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white; border: none; border-radius: 10px;
+    font-weight: 800; font-size: 0.95rem; cursor: pointer;
+    transition: opacity 0.2s, transform 0.1s;
+    text-decoration: none; display: inline-block;
+  }
+  .nos-btn-primary:hover { opacity: 0.9; transform: translateY(-1px); }
+
+  .nos-btn-ghost {
+    padding: 13px 24px;
+    background: none; border: 2px solid #ffcc00;
+    color: #ffcc00; border-radius: 10px;
+    font-weight: 700; font-size: 0.95rem; cursor: pointer;
+    transition: all 0.2s; display: inline-block;
+  }
+  .nos-btn-ghost:hover { background: #ffcc00; color: #1a1a1a; }
+
+  .nos-hero-stats {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+
+  .nos-stat {
+    background: #222; border: 1px solid #2a2a2a;
+    border-radius: 16px; padding: 22px 18px;
+    text-align: center; transition: border-color 0.2s;
+  }
+  .nos-stat:hover { border-color: #e63000; }
+
+  .nos-stat strong {
+    display: block; font-size: 2.2rem; font-weight: 900;
+    color: #e63000; line-height: 1;
+  }
+  .nos-stat span { color: #666; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; margin-top: 6px; display: block; }
+
+  .nos-stat-big {
+    grid-column: 1 / -1;
+    background: linear-gradient(135deg, #2a1010, #1a1a1a);
+    border-color: #e63000;
+  }
+  .nos-stat-big strong { color: #ffcc00; font-size: 2.8rem; }
+
+  /* PROCESO */
+  .nos-proceso {
+    max-width: 1100px; margin: 0 auto;
+    padding: 70px 40px;
+  }
+
+  .nos-section-header { text-align: center; margin-bottom: 50px; }
+  .nos-section-header .eyebrow {
+    color: #e63000; font-size: 0.8rem; font-weight: 700;
+    text-transform: uppercase; letter-spacing: 2px;
+    margin-bottom: 10px; display: block;
+  }
+  .nos-section-header h2 { color: white; font-size: 2.2rem; font-weight: 900; margin: 0 0 12px; }
+  .nos-section-header p  { color: #666; max-width: 550px; margin: 0 auto; line-height: 1.6; }
+
+  .nos-steps {
+    display: grid; grid-template-columns: repeat(4, 1fr);
+    gap: 1px; background: #2a2a2a;
+    border-radius: 16px; overflow: hidden;
+  }
+
+  .nos-step {
+    background: #1a1a1a; padding: 30px 22px;
+    transition: background 0.2s;
+  }
+  .nos-step:hover { background: #1e1e1e; }
+
+  .nos-step-num {
+    width: 36px; height: 36px; border-radius: 10px;
+    background: #e63000; color: white;
+    font-weight: 900; font-size: 1rem;
+    display: flex; align-items: center; justify-content: center;
+    margin-bottom: 16px;
+  }
+
+  .nos-step h4 { color: white; margin: 0 0 8px; font-size: 0.95rem; font-weight: 800; }
+  .nos-step p  { color: #666; margin: 0; font-size: 0.82rem; line-height: 1.6; }
+
+  /* VALORES */
+  .nos-valores-bg {
+    background: #1a1a1a;
+    border-top: 1px solid #2a2a2a;
+    border-bottom: 1px solid #2a2a2a;
+    padding: 70px 40px;
+  }
+
+  .nos-valores-grid {
+    max-width: 1100px; margin: 0 auto;
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .nos-valor {
+    border: 1px solid #2a2a2a; border-radius: 16px;
+    padding: 28px; transition: all 0.2s;
+    position: relative; overflow: hidden;
+  }
+
+  .nos-valor::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px; background: #e63000;
+    transform: scaleX(0); transition: transform 0.3s;
+  }
+
+  .nos-valor:hover { border-color: #3a2a2a; transform: translateY(-4px); }
+  .nos-valor:hover::before { transform: scaleX(1); }
+
+  .nv-icon {
+    font-size: 2rem; margin-bottom: 14px; display: block;
+  }
+
+  .nos-valor h4 { color: white; margin: 0 0 10px; font-size: 1rem; font-weight: 800; }
+  .nos-valor p  { color: #666; margin: 0; font-size: 0.85rem; line-height: 1.6; }
+
+  /* CTA */
+  .nos-cta {
+    padding: 80px 40px; text-align: center;
+    background: linear-gradient(135deg, #e63000 0%, #c42800 100%);
+    position: relative; overflow: hidden;
+  }
+
+  .nos-cta::before {
+    content: '🍔';
+    position: absolute; font-size: 15rem; opacity: 0.06;
+    top: 50%; left: 50%; transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .nos-cta h2 { color: white; font-size: 2.5rem; font-weight: 900; margin: 0 0 12px; position: relative; }
+  .nos-cta p  { color: rgba(255,255,255,0.7); margin: 0 0 30px; font-size: 1.05rem; position: relative; }
+
+  .nos-cta-btns { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+  .nos-cta-btn-white {
+    padding: 14px 28px; background: white; color: #e63000;
+    border: none; border-radius: 10px; font-weight: 800;
+    font-size: 1rem; cursor: pointer; transition: all 0.2s;
+  }
+  .nos-cta-btn-white:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(0,0,0,0.2); }
+
+  .nos-cta-btn-outline {
+    padding: 14px 28px; background: none;
+    border: 2px solid rgba(255,255,255,0.5); color: white;
+    border-radius: 10px; font-weight: 700; font-size: 1rem;
+    cursor: pointer; transition: all 0.2s;
+  }
+  .nos-cta-btn-outline:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  /* MODAL */
+  #modal-telefono {
+    display: none; position: fixed; inset: 0;
+    background: rgba(0,0,0,0.85); z-index: 99999;
+    align-items: center; justify-content: center;
+  }
+
+  .modal-nos {
+    background: #1a1a1a; border: 1px solid #2a2a2a;
+    border-radius: 20px; padding: 35px; text-align: center;
+    max-width: 360px; width: 90%;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.5);
+  }
+
+  .modal-nos h3 { color: white; margin: 0 0 8px; font-size: 1.3rem; }
+  .modal-nos p  { color: #666; margin: 0 0 20px; font-size: 0.9rem; }
+
+  .modal-nos-close {
+    position: absolute; top: 12px; right: 16px;
+    background: none; border: none; color: #555;
+    font-size: 1.5rem; cursor: pointer;
+  }
+
+  .btn-llamar-nos {
+    display: block; padding: 15px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white; text-decoration: none; border-radius: 12px;
+    font-weight: 800; font-size: 1.1rem; transition: opacity 0.2s;
+  }
+  .btn-llamar-nos:hover { opacity: 0.9; }
+
+  @media (max-width: 900px) {
+    .nos-hero-content { grid-template-columns: 1fr; text-align: center; }
+    .nos-hero-btns    { justify-content: center; }
+    .nos-steps        { grid-template-columns: 1fr 1fr; }
+    .nos-valores-grid { grid-template-columns: 1fr; }
+  }
+
+  @media (max-width: 600px) {
+    .nos-steps        { grid-template-columns: 1fr; }
+    .nos-hero-text h1 { font-size: 2rem; }
+  }
+</style>
+
+<div id="vista-nosotros">
+
+  <!-- TICKER -->
+  <div class="nos-ticker">
+    <span class="nos-ticker-inner">
+      🍔 Carne fresca cada día &nbsp;·&nbsp; 🍞 Pan artesano del obrador &nbsp;·&nbsp;
+      🚴 Reparto en 30 min &nbsp;·&nbsp; 🌶️ Salsas propias &nbsp;·&nbsp;
+      ⭐ Catering y eventos &nbsp;·&nbsp; 📞 Pedidos: 600 123 456 &nbsp;·&nbsp;
+      🍔 Carne fresca cada día &nbsp;·&nbsp; 🍞 Pan artesano del obrador &nbsp;·&nbsp;
+      🚴 Reparto en 30 min &nbsp;·&nbsp; 🌶️ Salsas propias &nbsp;·&nbsp;
+    </span>
+  </div>
+
+  <!-- HERO -->
+  <section class="nos-hero">
+    <div class="nos-hero-bg"></div>
+    <div class="nos-hero-content">
+      <div class="nos-hero-text">
+        <h1>Desde 2018<br/>haciendo<br/><span>historia</span></h1>
+        <p>
+          Empezamos con una sartén de hierro y una receta familiar.
+          Hoy somos el referente local de la hamburguesa artesanal,
+          pero seguimos cocinando con la misma pasión del primer día.
+        </p>
+        <div class="nos-hero-btns">
+          <button class="nos-btn-primary nav-link" data-vista="carta">Ver la Carta</button>
+          <button class="nos-btn-ghost nav-link" data-vista="contacto">Contactar</button>
+        </div>
+      </div>
+
+      <div class="nos-hero-stats">
+        <div class="nos-stat nos-stat-big">
+          <strong>25k+</strong>
+          <span>Clientes satisfechos</span>
+        </div>
+        <div class="nos-stat">
+          <strong>6</strong>
+          <span>Años de historia</span>
+        </div>
+        <div class="nos-stat">
+          <strong>8</strong>
+          <span>Especialidades</span>
+        </div>
+        <div class="nos-stat">
+          <strong>30'</strong>
+          <span>Tiempo de entrega</span>
+        </div>
+        <div class="nos-stat">
+          <strong>100%</strong>
+          <span>Carne fresca</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROCESO -->
+  <div class="nos-proceso">
+    <div class="nos-section-header">
+      <span class="eyebrow">Nuestro proceso</span>
+      <h2>Del campo a tu mesa</h2>
+      <p>Cada hamburguesa sigue el mismo proceso artesanal de siempre, sin atajos ni congelados.</p>
+    </div>
+
+    <div class="nos-steps">
+      <div class="nos-step">
+        <div class="nos-step-num">1</div>
+        <h4>Selección de carne</h4>
+        <p>Trabajamos con ganaderos locales. La carne llega fresca cada mañana, nunca congelada.</p>
+      </div>
+      <div class="nos-step">
+        <div class="nos-step-num">2</div>
+        <h4>Obrador propio</h4>
+        <p>El pan brioche se hornea a diario en nuestro obrador. Integral y sin gluten disponibles.</p>
+      </div>
+      <div class="nos-step">
+        <div class="nos-step-num">3</div>
+        <h4>Salsas secretas</h4>
+        <p>Cada salsa se elabora en nuestra cocina. La salsa Medina es la joya de la corona desde 2018.</p>
+      </div>
+      <div class="nos-step">
+        <div class="nos-step-num">4</div>
+        <h4>A tu puerta</h4>
+        <p>Preparado al momento y en camino. Garantizamos menos de 30 minutos o te lo repetimos.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- VALORES -->
+  <div class="nos-valores-bg">
+    <div class="nos-section-header">
+      <span class="eyebrow">Por qué elegirnos</span>
+      <h2>Lo que nos hace diferentes</h2>
+      <p>No somos una cadena. Somos un equipo apasionado con estándares muy altos.</p>
+    </div>
+    <div class="nos-valores-grid">
+      <div class="nos-valor">
+        <span class="nv-icon">🥩</span>
+        <h4>Carne de Ganadería Local</h4>
+        <p>Colaboramos con ganaderos de la comarca. Sin intermediarios, sin congelados, con control total del origen.</p>
+      </div>
+      <div class="nos-valor">
+        <span class="nv-icon">🍞</span>
+        <h4>Pan Horneado Cada Día</h4>
+        <p>Brioche artesano, pan integral y opciones sin gluten. El pan importa tanto como la carne.</p>
+      </div>
+      <div class="nos-valor">
+        <span class="nv-icon">🌿</span>
+        <h4>Ingredientes de Temporada</h4>
+        <p>La carta cambia con las estaciones. Siempre lo más fresco disponible en cada momento del año.</p>
+      </div>
+      <div class="nos-valor">
+        <span class="nv-icon">🔥</span>
+        <h4>Cocinado al Momento</h4>
+        <p>Nada está precocinado esperando. Cada hamburguesa se hace cuando llega tu pedido.</p>
+      </div>
+      <div class="nos-valor">
+        <span class="nv-icon">🚴</span>
+        <h4>Reparto Garantizado</h4>
+        <p>30 minutos o te devolvemos el dinero. Nuestra flota cubre toda el área urbana todos los días.</p>
+      </div>
+      <div class="nos-valor">
+        <span class="nv-icon">🎉</span>
+        <h4>Eventos y Catering</h4>
+        <p>Montamos una hamburguesería completa para tu evento. Bodas, fiestas, corporativos. Consulta sin compromiso.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- CTA -->
+  <section class="nos-cta">
+    <h2>¿Te ha entrado hambre?</h2>
+    <p>Haz tu pedido ahora y lo tendrás en casa caliente y recién hecho.</p>
+    <div class="nos-cta-btns">
+      <button class="nos-cta-btn-white nav-link" data-vista="pedido">🛒 Pedir ahora</button>
+      <button class="nos-cta-btn-outline" onclick="abrirModalTelefono()">📞 Llamar</button>
+    </div>
+  </section>
+
+  <!-- MODAL TELÉFONO -->
+  <div id="modal-telefono" style="display:none; position:fixed; inset:0; background:rgba(0,0,0,0.85); z-index:99999; align-items:center; justify-content:center;">
+    <div class="modal-nos" style="position:relative;">
+      <button class="modal-nos-close" onclick="cerrarModalTelefono()">✕</button>
+      <div style="font-size:2.5rem; margin-bottom:14px;">📞</div>
+      <h3>Llámanos ahora</h3>
+      <p>Pedidos, reservas y catering</p>
+      <a href="tel:600123456" class="btn-llamar-nos">600 123 456</a>
+    </div>
+  </div>
+
+</div>

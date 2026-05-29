@@ -1,0 +1,199 @@
+<style>
+  #vista-login {
+    min-height: 100vh;
+    background: #111;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+
+  .login-box {
+    width: 100%;
+    max-width: 420px;
+    background: #1a1a1a;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.6);
+    border: 1px solid #2a2a2a;
+  }
+
+  .login-top {
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    padding: 35px 30px 25px;
+    text-align: center;
+    position: relative;
+  }
+
+  .login-top .burger-icon {
+    font-size: 3rem;
+    display: block;
+    margin-bottom: 10px;
+    animation: bounce 1.5s infinite;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50%       { transform: translateY(-8px); }
+  }
+
+  .login-top h2 {
+    color: white;
+    font-size: 1.6rem;
+    font-weight: 900;
+    margin: 0 0 4px;
+    letter-spacing: -0.5px;
+  }
+
+  .login-top p {
+    color: rgba(255,255,255,0.75);
+    font-size: 0.85rem;
+    margin: 0;
+  }
+
+  .login-tabs {
+    display: flex;
+    border-bottom: 1px solid #2a2a2a;
+  }
+
+  .login-tabs button,
+  .login-tabs a {
+    flex: 1;
+    padding: 14px;
+    background: none;
+    border: none;
+    color: #666;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-decoration: none;
+    text-align: center;
+    transition: all 0.2s;
+    border-bottom: 3px solid transparent;
+  }
+
+  .login-tabs .tab-activo {
+    color: #e63000;
+    border-bottom-color: #e63000;
+  }
+
+  .login-body {
+    padding: 30px;
+  }
+
+  .login-field {
+    margin-bottom: 18px;
+  }
+
+  .login-field label {
+    display: block;
+    color: #aaa;
+    font-size: 0.8rem;
+    font-weight: 600;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .login-input-wrap {
+    position: relative;
+  }
+
+  .login-input-wrap input {
+    width: 100%;
+    background: #222;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    padding: 12px 42px 12px 14px;
+    color: white;
+    font-size: 0.95rem;
+    transition: border 0.2s;
+    box-sizing: border-box;
+  }
+
+  .login-input-wrap input:focus {
+    outline: none;
+    border-color: #e63000;
+    background: #252525;
+  }
+
+  .login-input-wrap input::placeholder { color: #555; }
+
+  .login-input-wrap .li-icon {
+    position: absolute;
+    right: 13px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 1rem;
+    color: #555;
+  }
+
+  .login-btn-submit {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    margin-top: 8px;
+    letter-spacing: 0.5px;
+    transition: opacity 0.2s, transform 0.1s;
+  }
+
+  .login-btn-submit:hover { opacity: 0.9; transform: translateY(-1px); }
+  .login-btn-submit:active { transform: translateY(0); }
+
+  .login-footer-note {
+    text-align: center;
+    margin-top: 18px;
+    font-size: 0.75rem;
+    color: #444;
+  }
+
+  .login-footer-note a { color: #e63000; text-decoration: none; }
+</style>
+
+<div id="vista-login">
+  <div class="login-box">
+    <div class="login-top">
+      <span class="burger-icon">🍔</span>
+      <h2>Medina Burgers</h2>
+      <p>Inicia sesión para gestionar tus pedidos</p>
+    </div>
+
+    <div class="login-tabs">
+      <button class="tab-activo">Acceder</button>
+      <a href="#" class="nav-link" data-vista="registro">Crear cuenta</a>
+    </div>
+
+    <div class="login-body">
+      <form class="login-form" autocomplete="off">
+        <div class="login-field">
+          <label for="usuario">Usuario</label>
+          <div class="login-input-wrap">
+            <input type="text" id="usuario" name="usuario" placeholder="tunombre123" required />
+            <span class="li-icon">👤</span>
+          </div>
+        </div>
+
+        <div class="login-field">
+          <label for="password">Contraseña</label>
+          <div class="login-input-wrap">
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+            <span class="li-icon">🔒</span>
+          </div>
+        </div>
+
+        <button type="submit" class="login-btn-submit">Entrar →</button>
+      </form>
+
+      <p class="login-footer-note">
+        Al acceder aceptas nuestros
+        <a href="#">Términos</a> y <a href="#">Privacidad</a>
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,31 @@
+<header class="header">
+  <div class="container header-content">
+    <h1 class="logo">
+      <a href="#" class="nav-link" data-vista="inicio" style="text-decoration:none;">
+        <span class="logo-text">🍔 <span>Medina</span> Burgers</span>
+      </a>
+    </h1>
+    <button class="menu-toggle">☰</button>
+    <nav class="menu">
+      <a href="#" class="nav-link" data-vista="hamburguesas">Hamburguesas</a>
+      <a href="#" class="nav-link" data-vista="combos">Combos</a>
+      <a href="#" class="nav-link" data-vista="bebidas">Bebidas</a>
+      <a href="#" class="nav-link" data-vista="postres">Postres</a>
+      <a href="#" class="nav-link" data-vista="inicio" style="color:#ffcc00; font-weight:bold;">← Inicio</a>
+      <span class="cart-icon" onclick="abrirCarrito()" style="cursor:pointer; color:white; margin-left:10px;">
+        🛒 <span id="cart-count"></span>
+      </span>
+    </nav>
+
+    <div class="user-menu">
+      <div id="auth-guest-carta">
+        <a href="#" class="nav-link btn-login" data-vista="login">Entrar</a>
+        <a href="#" class="nav-link btn-register" data-vista="registro">Registro</a>
+      </div>
+      <div id="auth-user-carta" style="display:none; align-items:center; gap:10px;">
+        <span class="user-name" style="color:#ffcc00; font-weight:bold;"></span>
+        <a href="api/logout.php" class="nav-link btn-logout">Salir</a>
+      </div>
+    </div>
+  </div>
+</header>

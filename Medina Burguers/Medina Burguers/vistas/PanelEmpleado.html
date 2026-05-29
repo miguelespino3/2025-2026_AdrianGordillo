@@ -1,0 +1,545 @@
+<style>
+  .panel-emp-page {
+    background: #111;
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+  }
+
+  .emp-sidebar {
+    background: #1a1a1a;
+    border-right: 1px solid #2a2a2a;
+    padding: 25px 0;
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    overflow-y: auto;
+  }
+
+  .emp-profile {
+    padding: 0 20px 20px;
+    border-bottom: 1px solid #2a2a2a;
+    margin-bottom: 15px;
+    text-align: center;
+  }
+
+  .emp-avatar {
+    width: 64px;
+    height: 64px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    border-radius: 18px;
+    font-size: 1.8rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+  }
+
+  .emp-profile h3 {
+    color: white;
+    margin: 0 0 3px;
+    font-size: 0.95rem;
+    font-weight: 800;
+  }
+  .emp-profile p {
+    color: #666;
+    margin: 0;
+    font-size: 0.75rem;
+  }
+  .emp-puesto {
+    display: inline-block;
+    margin-top: 7px;
+    background: #2a1010;
+    color: #e63000;
+    padding: 3px 10px;
+    border-radius: 20px;
+    font-size: 0.72rem;
+    font-weight: 700;
+  }
+
+  .emp-nav-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 20px;
+    cursor: pointer;
+    color: #666;
+    font-size: 0.88rem;
+    font-weight: 600;
+    transition: all 0.2s;
+    border-left: 3px solid transparent;
+    width: 100%;
+    background: none;
+    border-right: none;
+    border-top: none;
+    border-bottom: none;
+    text-align: left;
+    font-family: inherit;
+  }
+
+  .emp-nav-item:hover {
+    color: white;
+    background: #222;
+  }
+  .emp-nav-item.emp-activo {
+    color: white;
+    background: #222;
+    border-left-color: #e63000;
+  }
+  .emp-nav-item .eni-icon {
+    font-size: 1.1rem;
+  }
+
+  .emp-content {
+    padding: 30px;
+    overflow-y: auto;
+  }
+
+  .emp-section {
+    display: none;
+  }
+  .emp-section.emp-visible {
+    display: block;
+  }
+
+  .emp-section-title {
+    color: white;
+    font-size: 1.5rem;
+    font-weight: 900;
+    margin: 0 0 5px;
+  }
+  .emp-section-sub {
+    color: #666;
+    margin: 0 0 25px;
+    font-size: 0.88rem;
+  }
+
+  .emp-pedido-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 12px;
+    transition: all 0.2s;
+  }
+  .emp-pedido-card:hover {
+    border-color: #e63000;
+    transform: translateX(3px);
+  }
+
+  .epc-num {
+    background: #e63000;
+    color: white;
+    font-weight: 900;
+    width: 45px;
+    height: 45px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.85rem;
+    flex-shrink: 0;
+  }
+
+  .epc-info {
+    flex-grow: 1;
+  }
+  .epc-info h4 {
+    color: white;
+    margin: 0 0 3px;
+    font-size: 0.95rem;
+  }
+  .epc-info p {
+    color: #666;
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .epc-total {
+    background: #222;
+    border-radius: 10px;
+    padding: 8px 14px;
+    color: #ffcc00;
+    font-weight: 800;
+    font-size: 1rem;
+    white-space: nowrap;
+  }
+
+  .epc-actions {
+    display: flex;
+    gap: 8px;
+  }
+
+  .epc-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 10px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+  }
+  .epc-btn.edit {
+    background: #2a1010;
+    color: #e63000;
+  }
+  .epc-btn.ok {
+    background: #0d2010;
+    color: #4caf50;
+  }
+  .epc-btn.cancel {
+    background: #1a1010;
+    color: #c62828;
+  }
+  .epc-btn:hover {
+    transform: scale(1.15);
+  }
+
+  .emp-form-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 15px;
+  }
+  .emp-form-card h4 {
+    color: #e63000;
+    margin: 0 0 18px;
+    font-size: 1rem;
+  }
+
+  .emp-field {
+    margin-bottom: 15px;
+  }
+  .emp-field label {
+    display: block;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+  }
+
+  .emp-field select,
+  .emp-field textarea {
+    width: 100%;
+    background: #222;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: white;
+    font-size: 0.9rem;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+  }
+  .emp-field select:focus,
+  .emp-field textarea:focus {
+    outline: none;
+    border-color: #e63000;
+  }
+  .emp-field select option {
+    background: #222;
+  }
+
+  .emp-form-btns {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+  }
+  .emp-btn-save {
+    flex: 1;
+    padding: 12px;
+    background: #e63000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+  .emp-btn-cancel {
+    padding: 12px 20px;
+    background: #222;
+    color: #666;
+    border: 1px solid #333;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+  }
+
+  .emp-msg-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 14px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+  }
+  .emp-msg-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+  .emp-msg-head h4 {
+    color: white;
+    margin: 0;
+    font-size: 0.95rem;
+  }
+  .emp-msg-head small {
+    color: #555;
+    font-size: 0.75rem;
+  }
+  .emp-msg-body {
+    color: #888;
+    font-size: 0.88rem;
+    margin-bottom: 12px;
+    line-height: 1.5;
+  }
+  .emp-msg-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .emp-msg-from {
+    color: #666;
+    font-size: 0.8rem;
+  }
+  .emp-msg-actions {
+    display: flex;
+    gap: 8px;
+  }
+  .emp-reply {
+    padding: 6px 14px;
+    background: #e63000;
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .emp-delete {
+    padding: 6px 14px;
+    background: #222;
+    color: #c62828;
+    border: 1px solid #c62828;
+    border-radius: 8px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .emp-delete:hover {
+    background: #c62828;
+    color: white;
+  }
+
+  .emp-search-bar {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+  }
+  .emp-search-input {
+    flex: 1;
+    background: #1a1a1a;
+    border: 1.5px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: white;
+    font-size: 0.9rem;
+  }
+  .emp-search-input:focus {
+    outline: none;
+    border-color: #e63000;
+  }
+  .emp-search-input::placeholder {
+    color: #555;
+  }
+  .emp-search-btn {
+    padding: 11px 20px;
+    background: #e63000;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  @media (max-width: 768px) {
+    .panel-emp-page {
+      grid-template-columns: 1fr;
+    }
+    .emp-sidebar {
+      height: auto;
+      position: relative;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      padding: 15px;
+    }
+    .emp-profile {
+      display: none;
+    }
+    .emp-nav-item {
+      border-radius: 10px;
+      border-left: none !important;
+      width: auto;
+      border-bottom: 3px solid transparent;
+    }
+    .emp-nav-item.emp-activo {
+      border-bottom-color: #e63000;
+    }
+  }
+</style>
+
+<div class="panel-emp-page">
+  <aside class="emp-sidebar">
+    <div class="emp-profile">
+      <div class="emp-avatar">👨‍🍳</div>
+      <h3 id="emp-nombre-sidebar">Cargando...</h3>
+      <p id="emp-email-sidebar"></p>
+      <span class="emp-puesto" id="emp-puesto-sidebar">Empleado</span>
+    </div>
+
+    <button
+      type="button"
+      class="emp-nav-item emp-activo"
+      onclick="cambiarSeccionEmp('agenda', this)">
+      <span class="eni-icon">📋</span> Pedidos
+    </button>
+    <button
+      type="button"
+      class="emp-nav-item"
+      onclick="cambiarSeccionEmp('buzon', this)">
+      <span class="eni-icon">📥</span> Buzón
+    </button>
+    <button
+      type="button"
+      class="emp-nav-item"
+      onclick="cambiarSeccionEmp('historial', this)">
+      <span class="eni-icon">📜</span> Historial
+    </button>
+  </aside>
+
+  <main class="emp-content">
+    <div id="seccion-agenda" class="emp-section emp-visible">
+      <h2 class="emp-section-title">Pedidos Pendientes</h2>
+      <p class="emp-section-sub">Gestiona los pedidos activos del día</p>
+      <div id="lista-pedidos-emp">
+        <p style="color: #555; text-align: center; padding: 40px">
+          Cargando pedidos...
+        </p>
+      </div>
+      <div id="formulario-preparacion" style="display: none">
+        <div class="emp-form-card">
+          <h4>🍳 Actualizar Estado del Pedido</h4>
+          <form id="form-estado-pedido">
+            <input type="hidden" id="prep-id-pedido" value="" />
+            <div class="emp-field">
+              <label>Nuevo estado</label>
+              <select id="prep-estado" required>
+                <option value="preparando">🔥 Preparando</option>
+                <option value="entregado">✅ Entregado</option>
+                <option value="cancelado">❌ Cancelado</option>
+              </select>
+            </div>
+            <div class="emp-field">
+              <label>Notas internas</label>
+              <textarea
+                id="prep-notas"
+                rows="3"
+                placeholder="Observaciones..."></textarea>
+            </div>
+            <div class="emp-form-btns">
+              <button type="submit" class="emp-btn-save">Guardar Estado</button>
+              <button
+                type="button"
+                class="emp-btn-cancel"
+                onclick="cancelarPreparacion()">
+                Cancelar
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+
+    <div id="seccion-buzon" class="emp-section">
+      <h2 class="emp-section-title">Buzón de Mensajes</h2>
+      <p class="emp-section-sub">Consultas directas de los clientes</p>
+      <div id="lista-consultas">
+        <p style="color: #555; text-align: center; padding: 40px">
+          Cargando mensajes...
+        </p>
+      </div>
+    </div>
+
+    <div id="seccion-historial-pedidos" class="emp-section">
+      <h2 class="emp-section-title">Historial de Pedidos</h2>
+      <p class="emp-section-sub">Busca pedidos completados o cancelados</p>
+      <div class="emp-search-bar">
+        <input
+          type="text"
+          id="busqueda-pedido-historial"
+          class="emp-search-input"
+          placeholder="Nombre del cliente o ID..." />
+        <button class="emp-search-btn" onclick="buscarHistorialPedidos()">
+          Buscar
+        </button>
+      </div>
+      <div id="resultados-historial-pedidos"></div>
+    </div>
+  </main>
+</div>
+
+<script>
+  function cambiarSeccionEmp(seccion, btn) {
+    document
+      .querySelectorAll(".emp-section")
+      .forEach((s) => s.classList.remove("emp-visible"));
+    document
+      .querySelectorAll(".emp-nav-item")
+      .forEach((b) => b.classList.remove("emp-activo"));
+
+    // Mapeo de nombres a IDs reales
+    const mapa = {
+      agenda: "seccion-agenda",
+      buzon: "seccion-buzon",
+      historial: "seccion-historial-pedidos",
+    };
+
+    const idReal = mapa[seccion] || "seccion-" + seccion;
+    const el = document.getElementById(idReal);
+    if (el) el.classList.add("emp-visible");
+    if (btn) btn.classList.add("emp-activo");
+    if (seccion === "buzon") {
+      if (typeof cargarConsultasContacto === "function")
+        cargarConsultasContacto();
+    }
+  }
+  window.cambiarSeccionEmp = cambiarSeccionEmp;
+  window.mostrarSeccionEmp = cambiarSeccionEmp;
+
+  // Cargar perfil en sidebar
+  (async function () {
+    try {
+      const res = await fetch("api/get_perfil_empleado.php");
+      const emp = await res.json();
+      if (emp.success) {
+        const n = document.getElementById("emp-nombre-sidebar");
+        const e = document.getElementById("emp-email-sidebar");
+        const p = document.getElementById("emp-puesto-sidebar");
+        if (n) n.textContent = emp.nombre_usuario || "Empleado";
+        if (e) e.textContent = emp.email || "";
+        if (p) p.textContent = emp.puesto || "Empleado";
+      }
+    } catch (err) {
+      console.error("Error perfil sidebar:", err);
+    }
+  })();
+</script>

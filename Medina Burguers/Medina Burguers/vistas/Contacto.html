@@ -1,0 +1,551 @@
+<style>
+  #vista-contacto {
+    background: #111;
+    min-height: 100vh;
+  }
+
+  /* HEADER */
+  .con-header {
+    background: #1a1a1a;
+    border-bottom: 3px solid #e63000;
+    padding: 55px 40px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .con-header::before {
+    content: "✉";
+    position: absolute;
+    font-size: 18rem;
+    opacity: 0.03;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  .con-header .eyebrow {
+    color: #e63000;
+    font-size: 0.8rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+    display: block;
+    position: relative;
+  }
+
+  .con-header h1 {
+    color: white;
+    font-size: 2.8rem;
+    font-weight: 900;
+    margin: 0 0 12px;
+    position: relative;
+  }
+
+  .con-header p {
+    color: #666;
+    font-size: 1rem;
+    max-width: 500px;
+    margin: 0 auto;
+    position: relative;
+  }
+
+  /* LAYOUT */
+  .con-body {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 50px 30px;
+    display: grid;
+    grid-template-columns: 1fr 340px;
+    gap: 30px;
+    align-items: start;
+  }
+
+  /* FORMULARIO */
+  .con-form-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 20px;
+    overflow: hidden;
+  }
+
+  .con-form-top {
+    background: linear-gradient(135deg, #e63000, #c42800);
+    padding: 22px 28px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+
+  .con-form-top .cft-icon {
+    width: 44px;
+    height: 44px;
+    background: rgba(255, 255, 255, 0.15);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.2rem;
+    flex-shrink: 0;
+  }
+
+  .con-form-top h3 {
+    color: white;
+    margin: 0 0 3px;
+    font-size: 1.1rem;
+    font-weight: 800;
+  }
+  .con-form-top p {
+    color: rgba(255, 255, 255, 0.65);
+    margin: 0;
+    font-size: 0.8rem;
+  }
+
+  .con-form-body {
+    padding: 28px;
+  }
+
+  .con-grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 16px;
+  }
+
+  .con-field {
+    margin-bottom: 16px;
+  }
+  .con-field.no-margin {
+    margin-bottom: 0;
+  }
+
+  .con-field label {
+    display: block;
+    color: #888;
+    font-size: 0.75rem;
+    font-weight: 700;
+    margin-bottom: 7px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+  }
+
+  .con-field input,
+  .con-field select,
+  .con-field textarea {
+    width: 100%;
+    background: #222;
+    border: 1.5px solid #333;
+    border-radius: 10px;
+    padding: 11px 14px;
+    color: white;
+    font-size: 0.9rem;
+    transition: border 0.2s;
+    box-sizing: border-box;
+    font-family: inherit;
+    resize: none;
+  }
+
+  .con-field input:focus,
+  .con-field select:focus,
+  .con-field textarea:focus {
+    outline: none;
+    border-color: #e63000;
+    background: #252525;
+  }
+
+  .con-field input::placeholder,
+  .con-field textarea::placeholder {
+    color: #555;
+  }
+
+  .con-field select option {
+    background: #222;
+  }
+
+  /* DESTINATARIO TOGGLE */
+  .con-dest-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .con-dest-opcion {
+    border: 2px solid #2a2a2a;
+    border-radius: 10px;
+    padding: 12px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    background: #222;
+  }
+
+  .con-dest-opcion:hover {
+    border-color: #e63000;
+  }
+  .con-dest-opcion.seleccionado {
+    border-color: #e63000;
+    background: #2a1010;
+  }
+  .con-dest-opcion .cdo-icon {
+    font-size: 1.4rem;
+    display: block;
+    margin-bottom: 4px;
+  }
+  .con-dest-opcion .cdo-label {
+    color: #ccc;
+    font-size: 0.78rem;
+    font-weight: 600;
+    display: block;
+  }
+  .con-dest-opcion .cdo-desc {
+    color: #555;
+    font-size: 0.7rem;
+    display: block;
+    margin-top: 2px;
+  }
+  .con-dest-opcion.seleccionado .cdo-label {
+    color: white;
+  }
+
+  .con-submit {
+    width: 100%;
+    padding: 14px;
+    margin-top: 20px;
+    background: linear-gradient(135deg, #e63000, #ff4500);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition:
+      opacity 0.2s,
+      transform 0.1s;
+  }
+  .con-submit:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+  }
+
+  #mensaje-exito {
+    display: none;
+    background: #0d2010;
+    border: 1px solid #2a4a2a;
+    border-radius: 10px;
+    padding: 14px;
+    margin-top: 15px;
+    color: #4caf50;
+    font-size: 0.88rem;
+    text-align: center;
+    font-weight: 600;
+  }
+
+  /* SIDEBAR INFO */
+  .con-info {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .con-info-card {
+    background: #1a1a1a;
+    border: 1px solid #2a2a2a;
+    border-radius: 16px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+  .con-info-card:hover {
+    border-color: #3a2a2a;
+  }
+
+  .con-info-card .cic-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .cic-icon {
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    background: #2a1010;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    flex-shrink: 0;
+  }
+
+  .cic-head h4 {
+    color: white;
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 700;
+  }
+
+  .con-info-card p {
+    color: #666;
+    margin: 0;
+    font-size: 0.85rem;
+    line-height: 1.6;
+  }
+
+  .con-info-card strong {
+    color: #ccc;
+  }
+
+  /* HORARIO */
+  .con-horario-row {
+    display: flex;
+    justify-content: space-between;
+    padding: 7px 0;
+    border-bottom: 1px solid #222;
+    font-size: 0.84rem;
+  }
+  .con-horario-row:last-child {
+    border-bottom: none;
+  }
+  .con-horario-row .chr-dia {
+    color: #888;
+  }
+  .con-horario-row .chr-hora {
+    color: white;
+    font-weight: 600;
+  }
+
+  /* WHATSAPP */
+  .con-wa-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 13px;
+    background: #25d366;
+    color: white;
+    border-radius: 12px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.9rem;
+    margin-top: 14px;
+    transition: opacity 0.2s;
+  }
+  .con-wa-btn:hover {
+    opacity: 0.85;
+  }
+
+  /* MAPA */
+  .con-mapa {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 30px;
+  }
+
+  .con-mapa-header {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+  }
+  .con-mapa-header h3 {
+    color: white;
+    margin: 0;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+
+  .con-mapa-wrap {
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid #2a2a2a;
+  }
+
+  @media (max-width: 900px) {
+    .con-body {
+      grid-template-columns: 1fr;
+    }
+    .con-grid-2 {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (max-width: 500px) {
+    .con-dest-grid {
+      grid-template-columns: 1fr;
+    }
+    .con-header h1 {
+      font-size: 2rem;
+    }
+  }
+</style>
+
+<div id="vista-contacto">
+  <!-- HEADER -->
+  <div class="con-header">
+    <span class="eyebrow">Estamos aquí para ti</span>
+    <h1>Habla con Medina Burgers</h1>
+    <p>
+      ¿Tienes dudas sobre alérgenos, quieres hacer un catering o simplemente
+      saludarnos? Escríbenos.
+    </p>
+  </div>
+
+  <!-- BODY -->
+  <div class="con-body">
+    <!-- FORMULARIO -->
+    <div class="con-form-card">
+      <div class="con-form-top">
+        <div class="cft-icon">✉️</div>
+        <div>
+          <h3>Envíanos un mensaje</h3>
+          <p>Te respondemos en menos de 24 horas</p>
+        </div>
+      </div>
+
+      <div class="con-form-body">
+        <form id="form-contacto">
+          <div class="con-grid-2">
+            <div class="con-field no-margin">
+              <label>Tu nombre</label>
+              <input
+                type="text"
+                id="c-nombre"
+                placeholder="Juan García"
+                required />
+            </div>
+            <div class="con-field no-margin">
+              <label>Email</label>
+              <input
+                type="email"
+                id="c-email"
+                placeholder="juan@correo.com"
+                required />
+            </div>
+          </div>
+
+          <div class="con-field" style="margin-top: 16px">
+            <label>¿A quién va dirigido?</label>
+            <div class="con-dest-grid">
+              <div
+                class="con-dest-opcion seleccionado"
+                onclick="seleccionarDestino('empleado', this)">
+                <span class="cdo-icon">👨‍🍳</span>
+                <span class="cdo-label">Manager/Jefe</span>
+                <span class="cdo-desc">Pedidos, reservas, catering</span>
+              </div>
+              <div
+                class="con-dest-opcion"
+                onclick="seleccionarDestino('admin', this)">
+                <span class="cdo-icon">🛡️</span>
+                <span class="cdo-label">Administración</span>
+                <span class="cdo-desc">Facturas, quejas, sugerencias</span>
+              </div>
+            </div>
+            <input type="hidden" id="c-destino" value="empleado" />
+          </div>
+
+          <div class="con-field">
+            <label>Asunto</label>
+            <input
+              type="text"
+              id="c-asunto"
+              placeholder="¿En qué podemos ayudarte?"
+              required />
+          </div>
+
+          <div class="con-field">
+            <label>Mensaje</label>
+            <textarea
+              id="c-mensaje"
+              rows="5"
+              placeholder="Cuéntanos con detalle..."
+              required></textarea>
+          </div>
+
+          <button type="submit" class="con-submit">Enviar Mensaje →</button>
+
+          <div id="mensaje-exito">
+            ✅ ¡Mensaje enviado! Te respondemos lo antes posible.
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- SIDEBAR INFO -->
+    <div class="con-info">
+      <div class="con-info-card">
+        <div class="cic-head">
+          <div class="cic-icon">📍</div>
+          <h4>Ubicación</h4>
+        </div>
+        <p>Calle Mayor nº 24, Local<br />28001 Madrid</p>
+      </div>
+
+      <div class="con-info-card">
+        <div class="cic-head">
+          <div class="cic-icon">📞</div>
+          <h4>Teléfonos</h4>
+        </div>
+        <p>
+          <strong>Local:</strong> 91 123 45 67<br />
+          <strong>Pedidos:</strong> 600 123 456
+        </p>
+        <a href="https://wa.me/34600123456" class="con-wa-btn" target="_blank">
+          <span>💬</span> WhatsApp Pedidos
+        </a>
+      </div>
+
+      <div class="con-info-card">
+        <div class="cic-head">
+          <div class="cic-icon">🕐</div>
+          <h4>Horario</h4>
+        </div>
+        <div class="con-horario-row">
+          <span class="chr-dia">Lunes – Jueves</span>
+          <span class="chr-hora">13:00 – 23:00</span>
+        </div>
+        <div class="con-horario-row">
+          <span class="chr-dia">Viernes – Sábado</span>
+          <span class="chr-hora">13:00 – 00:30</span>
+        </div>
+        <div class="con-horario-row">
+          <span class="chr-dia">Domingo</span>
+          <span class="chr-hora">13:00 – 22:00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAPA -->
+  <div class="con-mapa">
+    <div class="con-mapa-header">
+      <span style="font-size: 1.4rem">📍</span>
+      <h3>Dónde encontrarnos</h3>
+    </div>
+    <div class="con-mapa-wrap">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3037.3654321!2d-3.703!3d40.416!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNDAvjM!5e0!3m2!1ses!2ses!4v1620000000000!5m2!1ses!2ses"
+        width="100%"
+        height="380"
+        style="border: 0; display: block"
+        allowfullscreen=""
+        loading="lazy"
+        referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </div>
+  </div>
+</div>
+
+<script>
+  function seleccionarDestino(valor, el) {
+    document
+      .querySelectorAll(".con-dest-opcion")
+      .forEach((o) => o.classList.remove("seleccionado"));
+    el.classList.add("seleccionado");
+    document.getElementById("c-destino").value = valor;
+  }
+  window.seleccionarDestino = seleccionarDestino;
+</script>

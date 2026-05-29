@@ -1,0 +1,70 @@
+<div id="vista-carta">
+  <section class="hero">
+    <div class="hero-content">
+      <h1>
+        La hamburguesa perfecta,<br /><span>hecha para ti.</span>
+      </h1>
+      <p>Ingredientes frescos, recetas únicas y el sabor que te engancha.</p>
+
+      <div class="search">
+        <input type="text" id="input-busqueda" placeholder="Buscar (ej: picante, veggie, combo...)" />
+        <button onclick="ejecutarBusqueda()">Buscar</button>
+      </div>
+      <div class="tags">
+        <span>🥩 Carne Fresca</span>
+        <span>🍞 Pan Artesano</span>
+        <span>🌶️ Opciones Picantes</span>
+      </div>
+    </div>
+  </section>
+
+  <div class="grid categories" style="padding: 40px 20px; max-width: 1200px; margin: 0 auto;">
+    <div class="card">
+      <img src="img/hamburguesas.jpg" alt="Hamburguesas" onerror="this.src='img/placeholder.jpg'" />
+      <a href="#" class="nav-link" data-vista="hamburguesas">
+        <h3 style="padding:12px 15px;">🍔 Hamburguesas</h3>
+      </a>
+      <p style="padding: 0 15px 15px; color:#777;">Nuestras clásicas</p>
+    </div>
+    <div class="card">
+      <img src="img/combos.jpg" alt="Combos" onerror="this.src='img/placeholder.jpg'" />
+      <a href="#" class="nav-link" data-vista="combos">
+        <h3 style="padding:12px 15px;">🍟 Combos</h3>
+      </a>
+      <p style="padding: 0 15px 15px; color:#777;">Burger + patatas + bebida</p>
+    </div>
+    <div class="card">
+      <img src="img/bebidas.jpg" alt="Bebidas" onerror="this.src='img/placeholder.jpg'" />
+      <a href="#" class="nav-link" data-vista="bebidas">
+        <h3 style="padding:12px 15px;">🥤 Bebidas</h3>
+      </a>
+      <p style="padding: 0 15px 15px; color:#777;">Refrescos y batidos</p>
+    </div>
+    <div class="card">
+      <img src="img/postres.jpg" alt="Postres" onerror="this.src='img/placeholder.jpg'" />
+      <a href="#" class="nav-link" data-vista="postres">
+        <h3 style="padding:12px 15px;">🍰 Postres</h3>
+      </a>
+      <p style="padding: 0 15px 15px; color:#777;">El broche dulce</p>
+    </div>
+  </div>
+
+  <!-- MÁS PEDIDOS -->
+  <section class="section light" style="padding: 60px 40px;">
+    <h2>Los Más Pedidos</h2>
+    <div id="productos-top" class="grid products" style="max-width:1200px; margin: 0 auto;">
+      <p>Cargando productos destacados...</p>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta">
+    <p>
+      ¿Tienes alguna duda sobre alérgenos o ingredientes?<br />
+      Contáctanos y te ayudamos encantados.
+    </p>
+    <a href="#" class="nav-link" data-vista="contacto">
+      <button>Contactar</button>
+    </a>
+  </section>
+</div>
